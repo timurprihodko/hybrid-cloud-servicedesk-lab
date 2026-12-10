@@ -187,7 +187,7 @@ After the reboot with updates, `dcdiag /q` reported `DFSREvent` and `SystemLog`.
 | Event | Source | Cause | Action |
 | --- | --- | --- | --- |
 | 134, 1014 | Time-Service, DNS-Client | W32Time starts before the local DNS server (DC01 uses `127.0.0.1`); NTP peers cannot be resolved for a short time | None, NTP syncs after a retry |
-| 1059 | DHCP-Server | Authorization check before AD DS is ready; 1044 follows in the same second | None |
+| 1059 | DHCP-Server | Authorization check before AD DS is ready; 1044 follows in the same second | None at first. On 10 Dec the retry did not happen and DHCP stopped serving: service set to delayed start, see [docs/04](04-hybrid-identity.md#cl01-got-no-ip-address-dhcp-server-stopped-serving-10-dec-2026) |
 | 34 | disk | AD DS disables the disk write cache to protect `NTDS.dit` | None, by design |
 | 1796, 1801 | TPM-WMI | Secure Boot CA 2023 update cannot be applied: Secure Boot is disabled on DC01 | Accepted for the lab |
 | 10154 | WinRM | WSMAN SPNs not registered (Network Service lacks permission); Kerberos uses the HOST SPN | None |
@@ -231,4 +231,4 @@ $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 ## Next steps
 
 1. Block 2 part 2: replace `TEMP-Any-to-WAN` with strict rules. DC01 then needs DNS (53) and NTP (123) to the internet in addition to HTTPS.
-2. Block 4 (from 16 Nov 2026): Microsoft 365 trial, `06-Set-UpnSuffix.ps1`, Entra Connect / Cloud Sync, hybrid join of CL01.
+2. Block 4: done, see [docs/04](04-hybrid-identity.md).

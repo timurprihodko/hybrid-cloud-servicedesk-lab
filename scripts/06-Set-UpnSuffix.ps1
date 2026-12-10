@@ -1,13 +1,32 @@
-# Block 4 prep - run on 16 Nov after the M365 tenant exists.
-# Example: .\06-Set-UpnSuffix.ps1 -Suffix mustergmbhlab.onmicrosoft.com
-param([Parameter(Mandatory)][string]$Suffix)
+# Block 4 - add the Microsoft 365 tenant domain as UPN suffix and switch the users in OU Muster/Benutzer.
+# Needs Enterprise Admins (forest UPN suffixes). Users in OU Admins are not changed.
+# Dry run (default):  .\06-Set-UpnSuffix.ps1 -Suffix mustergmbhlab.onmicrosoft.com
+# Apply:              .\06-Set-UpnSuffix.ps1 -Suffix mustergmbhlab.onmicrosoft.com -Apply
+param(
+    [Parameter(Mandatory)][string]$Suffix,
+    [switch]$Apply
+)
 $ErrorActionPreference = 'Stop'
 Import-Module ActiveDirectory
 
-Get-ADForest | Set-ADForest -UPNSuffixes @{ Add = $Suffix }
-
 $base = "OU=Benutzer,OU=Muster,$((Get-ADDomain).DistinguishedName)"
-Get-ADUser -SearchBase $base -Filter * | ForEach-Object {
-    Set-ADUser $_ -UserPrincipalName "$($_.SamAccountName)@$Suffix"
+$users = Get-ADUser -SearchBase $base -SearchScope Subtree -Filter "UserPrincipalName -like '*@muster.internal'"
+
+$users | ForEach-Object {
+    [pscustomobject]@{
+        Sam = $_.SamAccountName
+        Old = $_.UserPrincipalName
+        New = $_.UserPrincipalName -replace '@muster\.internal$', "@$Suffix"
+    }
+} | Format-Table -AutoSize
+"Users: $($users.Count)"
+
+if (-not $Apply) { "Dry run only. Run again with -Apply."; return }
+
+if ((Get-ADForest).UPNSuffixes -notcontains $Suffix) {
+    Get-ADForest | Set-ADForest -UPNSuffixes @{ Add = $Suffix }
+}
+$users | ForEach-Object {
+    Set-ADUser -Identity $_ -UserPrincipalName ($_.UserPrincipalName -replace '@muster\.internal$', "@$Suffix")
 }
 Get-ADUser -SearchBase $base -Filter * | Select-Object SamAccountName, UserPrincipalName

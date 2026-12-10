@@ -11,8 +11,8 @@ Follow-up to my first lab, [homelab](https://github.com/timurprihodko/homelab) (
 | 1 | VirtualBox host and VMs | Done: FW01, DC01, CL01; CL02 installed and kept in OOBE for Autopilot (block 6) |
 | 2 | Sophos Firewall: zones, rules, VPN | In progress: base configuration, DHCP relay and CLIENT-to-DC rule done; strict WAN rules, web filter and VPN pending |
 | 3 | Active Directory foundation | Done: forest `muster.internal`, DNS, DHCP, OUs, 20 users, CL01 joined |
-| 4 | Hybrid identity (AD to Entra ID) | Planned |
-| 5 | Entra ID: MFA, Conditional Access, SSPR, roles | Planned |
+| 4 | Hybrid identity (AD to Entra ID) | Done: Entra Connect Sync with password hash sync and writeback, 20 users, CL01 hybrid joined ([docs](docs/04-hybrid-identity.md)) |
+| 5 | Entra ID: MFA, Conditional Access, SSPR, roles | Done (reduced scope): break-glass account, Helpdesk Administrator, dynamic groups and group licensing, CA for MFA and legacy auth, SSPR pilot ([docs](docs/05-entra-id.md)); CA for admins with compliant device moves to block 6 |
 | 6 | Intune: enrollment, compliance, apps, Autopilot | Planned |
 | 7 | Exchange Online, Teams, SharePoint | Planned |
 | 8 | Defender for Business and Action1 | Planned |
@@ -39,7 +39,7 @@ Follow-up to my first lab, [homelab](https://github.com/timurprihodko/homelab) (
             AD DS, DNS, DHCP    DHCP via relay to DC01
 ```
 
-Cloud services (planned): Microsoft 365 Business Premium trial (Entra ID, Intune, Exchange Online, Defender for Business), Jira Service Management Free, Action1.
+Cloud services: Microsoft 365 Business Premium trial, tenant `mustergmbhlab.onmicrosoft.com`, 18 Nov - 17 Dec 2026 (Entra ID, Intune, Exchange Online, Defender for Business), Jira Service Management Free, Action1. DC01 synchronizes users and devices with Entra Connect Sync.
 
 ## Networks
 
@@ -55,9 +55,9 @@ Cloud services (planned): Microsoft 365 Business Premium trial (Entra ID, Intune
 
 | VM | OS | Role | vCPU | RAM | Disk |
 | --- | --- | --- | --- | --- | --- |
-| FW01 | Sophos Firewall Home (SFOS 22.0.3) | Gateway, zones, NAT, VPN | 2 | 4 GB | 80 GB dynamic |
+| FW01 | Sophos Firewall Home (SFOS 22.0.3) | Gateway, zones, NAT, VPN | 1 (see [known issue](docs/04-hybrid-identity.md#fw01-hung-during-boot-18-nov-2026)) | 4 GB | 80 GB dynamic |
 | DC01 | Windows Server 2025 Standard Evaluation (Desktop Experience) | AD DS, DNS, DHCP, Entra Connect | 2 | 3 GB | 60 GB dynamic |
-| CL01 | Windows 11 Enterprise Evaluation (build 26100) | Domain member; hybrid join and Intune planned | 2 | 4 GB | 64 GB dynamic |
+| CL01 | Windows 11 Enterprise Evaluation (build 26100) | Domain member, Microsoft Entra hybrid joined; Intune planned | 2 | 4 GB | 64 GB dynamic |
 | CL02 | Windows 11 Enterprise Evaluation (build 26300) | Entra join, Autopilot; kept in OOBE until block 6 | 2 | 4 GB | 64 GB dynamic |
 
 Host: Windows 11 Home, 32 GB RAM, 8 cores / 16 threads, VirtualBox.
@@ -67,6 +67,9 @@ Host: Windows 11 Home, 32 GB RAM, 8 cores / 16 threads, VirtualBox.
 - [01 - VirtualBox setup](docs/01-virtualbox-setup.md)
 - [02 - Sophos Firewall](docs/02-sophos-firewall.md)
 - [03 - Active Directory foundation](docs/03-active-directory.md)
+- [04 - Hybrid identity](docs/04-hybrid-identity.md)
+- [05 - Entra ID: roles, groups, Conditional Access, SSPR](docs/05-entra-id.md)
+- [09 - Service desk](docs/09-service-desk.md)
 - [Scripts](scripts/README.md)
 
 ## Repository structure

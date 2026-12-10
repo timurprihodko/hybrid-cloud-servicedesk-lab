@@ -1,6 +1,6 @@
 # Scripts
 
-PowerShell scripts for block 3 (Active Directory foundation). Run them in order on the VM named in the table, in an elevated PowerShell window, after `Set-ExecutionPolicy -Scope Process Bypass -Force`. Scripts 02-05 can be run again; existing objects are skipped.
+PowerShell scripts for blocks 3 and 4. Run them in order on the VM named in the table, in an elevated PowerShell window, after `Set-ExecutionPolicy -Scope Process Bypass -Force`. Scripts 02-05 can be run again; existing objects are skipped.
 
 | Script | Run on | Purpose |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ PowerShell scripts for block 3 (Active Directory foundation). Run them in order 
 | `03-Configure-DHCP.ps1` | DC01 | DHCP role, authorization in AD, scope `10.10.20.0/24` for the CLIENT network |
 | `04-Create-OU-Groups.ps1` | DC01 | OU structure under `Muster`, one security group per department, `redircmp` |
 | `05-Import-Users.ps1` | DC01 | 20 users from `users.csv`, separate admin account |
-| `06-Set-UpnSuffix.ps1` | DC01 | Add the Microsoft 365 tenant domain as UPN suffix (block 4) |
+| `06-Set-UpnSuffix.ps1` | DC01 | Block 4: add the tenant domain as UPN suffix and switch users in `Muster/Benutzer`; dry run by default, `-Apply` to change |
 | `07-Join-CL01.ps1` | CL01 | Rename, reboot, then join the domain |
 | `users.csv` | - | Users with department and title (UTF-8) |
 

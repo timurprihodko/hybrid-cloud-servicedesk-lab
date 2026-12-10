@@ -6,10 +6,13 @@ Fortsetzung meines ersten Labs [homelab](https://github.com/timurprihodko/homela
 
 ## Aktueller Stand
 
-- **VirtualBox:** Firewall (FW01), Domain Controller (DC01) und Windows-11-Client (CL01) eingerichtet; zweiter Client (CL02) folgt.
+- **VirtualBox:** Firewall (FW01), Domain Controller (DC01) und Windows-11-Client (CL01) eingerichtet; zweiter Client (CL02) wartet auf Autopilot.
 - **Sophos Firewall (SFOS 22.0.3):** Zonen SERVER und CLIENT, Interfaces, NAT, DHCP-Relay und eine Regel nur für AD-Dienste vom Client zum DC eingerichtet; strenges Regelwerk Richtung Internet, Webfilter und VPN folgen.
 - **Active Directory:** Domäne `muster.internal` mit DNS und DHCP, OU-Struktur, 20 Benutzer:innen aus CSV per PowerShell, CL01 in der Domäne.
-- **Geplant:** Entra Connect, Conditional Access, Intune mit Autopilot, Exchange Online, Defender for Business, Action1, 15 dokumentierte Tickets in Jira Service Management.
+- **Hybride Identität:** Microsoft-365-Business-Premium-Testmandant, Entra Connect Sync mit Kennwort-Hash-Synchronisierung und Kennwortrückschreiben, 20 Benutzer:innen synchronisiert, CL01 als „Microsoft Entra hybrid joined“ registriert.
+- **Entra ID:** Notfallkonto (Break Glass), Rolle Helpdesk-Administrator nach Least Privilege, dynamische Gruppen mit gruppenbasierter Lizenzierung, Conditional Access (MFA für alle, Legacy-Authentifizierung blockiert; zuerst im Modus „Nur Bericht“ getestet), Self-Service-Kennwortzurücksetzung für eine Pilotgruppe.
+- **Fehleranalysen** mit Ursache und Lösung, z. B. DHCP-Server ohne Autorisierung nach dem Neustart des DC und Sophos-Kernel, der beim zweiten vCPU hängen bleibt.
+- **Geplant:** Intune mit Autopilot, Exchange Online, Defender for Business, Action1, 15 dokumentierte Tickets in Jira Service Management, Dateiserver mit AGDLP, Backup mit Veeam.
 
 ## Netzwerk
 
