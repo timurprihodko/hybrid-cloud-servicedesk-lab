@@ -153,7 +153,7 @@ Conditional Access → Policies → What If: simulates a sign-in without perform
 
 After both checks, CA01 and CA02 were set to **On**. Synchronized users are asked to register MFA at their next sign-in.
 
-Export of CA01 and CA02 as JSON to [`policies/`](../policies/): pending.
+Export of CA01 and CA02 as JSON: [`policies/`](../policies/README.md) (11 Dec 2026). CA01 was changed in block 6: Microsoft Intune Enrollment is excluded ([docs/06](06-intune.md#enrollment-blocked-by-ca01-0x8018002a--50079-11-dec-2026)).
 
 ## Authentication methods
 

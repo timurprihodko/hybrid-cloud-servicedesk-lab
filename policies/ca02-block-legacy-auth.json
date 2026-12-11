@@ -1,0 +1,55 @@
+{
+  "displayName": "CA02 - Legacy-Authentifizierung blockieren",
+  "sessionControls": null,
+  "templateId": null,
+  "conditions": {
+    "clientAppTypes": [
+      "exchangeActiveSync",
+      "other"
+    ],
+    "devices": null,
+    "authenticationFlows": null,
+    "applications": {
+      "applicationFilter": null,
+      "includeAuthenticationContextClassReferences": [],
+      "excludeApplications": [],
+      "includeApplications": [
+        "All"
+      ],
+      "includeUserActions": []
+    },
+    "locations": null,
+    "userRiskLevels": [],
+    "users": {
+      "excludeGroups": [],
+      "excludeUsers": [
+        "<bg-admin-object-id>"
+      ],
+      "includeGuestsOrExternalUsers": null,
+      "includeRoles": [],
+      "excludeRoles": [
+        "d29b2b05-8046-44ba-8758-1e26182fcf32"
+      ],
+      "includeUsers": [
+        "All"
+      ],
+      "includeGroups": [],
+      "excludeGuestsOrExternalUsers": null
+    },
+    "signInRiskLevels": [],
+    "platforms": null,
+    "servicePrincipalRiskLevels": [],
+    "clientApplications": null,
+    "insiderRiskLevels": null
+  },
+  "state": "enabled",
+  "grantControls": {
+    "authenticationStrength": null,
+    "operator": "OR",
+    "termsOfUse": [],
+    "customAuthenticationFactors": [],
+    "builtInControls": [
+      "block"
+    ]
+  }
+}

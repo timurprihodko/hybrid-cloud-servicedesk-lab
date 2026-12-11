@@ -117,7 +117,7 @@ A client without an address sends a DHCP broadcast. Sophos receives it on Port4 
 
 | Setting | Value | Reason |
 | --- | --- | --- |
-| OS | Windows 11 Enterprise Evaluation, build 26100 (English) | 90-day evaluation |
+| OS | Windows 11 Enterprise Evaluation, build 26100 (English); `gpresult` and Intune report 10.0.26300 on 11 Dec 2026 | 90-day evaluation |
 | vCPU / RAM | 2 / 4 GB | Windows 11 setup refuses less than 4 GB |
 | Disk | 64 GB dynamic | |
 | Firmware | EFI, Secure Boot, TPM 2.0 | Windows 11 requirements; later BitLocker and Intune compliance |

@@ -1,0 +1,56 @@
+{
+  "displayName": "CA01 - MFA für alle Benutzer",
+  "sessionControls": null,
+  "templateId": null,
+  "conditions": {
+    "clientAppTypes": [
+      "all"
+    ],
+    "devices": null,
+    "authenticationFlows": null,
+    "applications": {
+      "applicationFilter": null,
+      "includeAuthenticationContextClassReferences": [],
+      "excludeApplications": [
+        "d4ebce55-015a-49b5-a083-c84d1797ae8c"
+      ],
+      "includeApplications": [
+        "All"
+      ],
+      "includeUserActions": []
+    },
+    "locations": null,
+    "userRiskLevels": [],
+    "users": {
+      "excludeGroups": [],
+      "excludeUsers": [
+        "<bg-admin-object-id>"
+      ],
+      "includeGuestsOrExternalUsers": null,
+      "includeRoles": [],
+      "excludeRoles": [
+        "d29b2b05-8046-44ba-8758-1e26182fcf32"
+      ],
+      "includeUsers": [
+        "All"
+      ],
+      "includeGroups": [],
+      "excludeGuestsOrExternalUsers": null
+    },
+    "signInRiskLevels": [],
+    "platforms": null,
+    "servicePrincipalRiskLevels": [],
+    "clientApplications": null,
+    "insiderRiskLevels": null
+  },
+  "state": "enabled",
+  "grantControls": {
+    "authenticationStrength": null,
+    "operator": "OR",
+    "termsOfUse": [],
+    "customAuthenticationFactors": [],
+    "builtInControls": [
+      "mfa"
+    ]
+  }
+}

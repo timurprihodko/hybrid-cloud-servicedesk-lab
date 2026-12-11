@@ -6,13 +6,14 @@ Fortsetzung meines ersten Labs [homelab](https://github.com/timurprihodko/homela
 
 ## Aktueller Stand
 
-- **VirtualBox:** Firewall (FW01), Domain Controller (DC01) und Windows-11-Client (CL01) eingerichtet; zweiter Client (CL02) wartet auf Autopilot.
+- **VirtualBox:** Firewall (FW01), Domain Controller (DC01) und Windows-11-Client (CL01) eingerichtet; zweiter Client (CL02) installiert, Autopilot nicht eingerichtet.
 - **Sophos Firewall (SFOS 22.0.3):** Zonen SERVER und CLIENT, Interfaces, NAT, DHCP-Relay und eine Regel nur für AD-Dienste vom Client zum DC eingerichtet; strenges Regelwerk Richtung Internet, Webfilter und VPN folgen.
 - **Active Directory:** Domäne `muster.internal` mit DNS und DHCP, OU-Struktur, 20 Benutzer:innen aus CSV per PowerShell, CL01 in der Domäne.
 - **Hybride Identität:** Microsoft-365-Business-Premium-Testmandant, Entra Connect Sync mit Kennwort-Hash-Synchronisierung und Kennwortrückschreiben, 20 Benutzer:innen synchronisiert, CL01 als „Microsoft Entra hybrid joined“ registriert.
 - **Entra ID:** Notfallkonto (Break Glass), Rolle Helpdesk-Administrator nach Least Privilege, dynamische Gruppen mit gruppenbasierter Lizenzierung, Conditional Access (MFA für alle, Legacy-Authentifizierung blockiert; zuerst im Modus „Nur Bericht“ getestet), Self-Service-Kennwortzurücksetzung für eine Pilotgruppe.
-- **Fehleranalysen** mit Ursache und Lösung, z. B. DHCP-Server ohne Autorisierung nach dem Neustart des DC und Sophos-Kernel, der beim zweiten vCPU hängen bleibt.
-- **Geplant:** Intune mit Autopilot, Exchange Online, Defender for Business, Action1, 15 dokumentierte Tickets in Jira Service Management, Dateiserver mit AGDLP, Backup mit Veeam.
+- **Intune:** CL01 per Gruppenrichtlinie automatisch registriert und konform; Konformitätsrichtlinie mit Conditional Access für Admins (MFA + konformes Gerät, „Nur Bericht“), stille BitLocker-Verschlüsselung mit Schlüssel in Entra ID, Windows LAPS, USB-Sperre, automatische Installation der Microsoft 365 Apps, Remote-Aktionen (Synchronisierung, BitLocker-Schlüssel und LAPS-Kennwort abrufen, Schlüsselrotation). Richtlinien als JSON exportiert.
+- **Fehleranalysen** mit Ursache und Lösung, z. B. DHCP-Server ohne Autorisierung nach dem Neustart des DC, Sophos-Kernel, der beim zweiten vCPU hängen bleibt, Intune-Registrierung durch eine MFA-Richtlinie blockiert (Fehler 50079) und stille BitLocker-Verschlüsselung auf einem hybriden Gerät (Ereignis 851).
+- **Geplant:** Exchange Online, Defender for Business, Action1, 15 dokumentierte Tickets in Jira Service Management, Dateiserver mit AGDLP, Backup mit Veeam.
 
 ## Netzwerk
 
